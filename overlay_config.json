@@ -3,8 +3,20 @@
     "mode": "snapshot",
     "straight_thr": 1.0,
     "straight_secs": 1.5,
-    "bg_opacity": 80,
+    "bg_opacity": 100,
     "locked": false,
-    "practice_only": true
+    "practice_only": false
+  },
+  "windows": {
+    "trackmap": {
+      "x": 2210,
+      "y": 1080,
+      "w": 300
+    },
+    "trace": {
+      "x": 50,
+      "y": 1260,
+      "w": 800
+    }
   }
 }

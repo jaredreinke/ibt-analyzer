@@ -96,7 +96,7 @@ _settings: dict = {
     "straight_secs": 1.0,          # seconds of full-throttle to end a snapshot
     "bg_opacity":    60,           # 0-100 background opacity
     "locked":        False,        # when True, overlays cannot be moved/resized
-    "practice_only": True,         # hide overlays during race/quali sessions
+    "practice_only": False,        # hide overlays during race/quali sessions
 }
 
 # Callbacks fired when the background opacity slider changes
@@ -471,13 +471,19 @@ class OverlayWindow(QtWidgets.QWidget):
         )
         self.setAttribute(QtCore.Qt.WA_TranslucentBackground)
 
-        # Restore saved window position / width (support old top-level key too)
+        # Restore saved window position / width (support old top-level key too).
+        # Validate that the saved position is actually on the primary screen —
+        # if not (e.g. second monitor that no longer exists), use a safe default.
         cfg_all = _load_cfg()
         cfg = cfg_all.get("windows", {}).get("trace") or cfg_all.get("trace", {})
         w   = cfg.get("w", 800)
         self.resize(w, 120)
-        if "x" in cfg:
+        screen = QtWidgets.QApplication.primaryScreen().availableGeometry()
+        if "x" in cfg and 0 <= cfg["x"] < screen.width() and 0 <= cfg["y"] < screen.height():
             self.move(cfg["x"], cfg["y"])
+        else:
+            # Default: bottom-left, above the taskbar
+            self.move(screen.x() + 50, screen.y() + screen.height() - 180)
 
         # Semi-transparent black background canvas
         self._canvas_wrap = QtWidgets.QWidget(self)
@@ -852,8 +858,12 @@ class TrackMapWindow(QtWidgets.QWidget):
         cfg  = cfg_all.get("windows", {}).get("trackmap") or cfg_all.get("trackmap", {})
         size = cfg.get("w", self._SIZE)
         self.resize(size, size)
-        if "x" in cfg:
+        screen = QtWidgets.QApplication.primaryScreen().geometry()
+        if "x" in cfg and 0 <= cfg["x"] < screen.width() and 0 <= cfg["y"] < screen.height():
             self.move(cfg["x"], cfg["y"])
+        else:
+            # Default: bottom-right corner, above the taskbar
+            self.move(screen.width() - size - 50, screen.height() - size - 60)
 
         self._canvas_wrap = QtWidgets.QWidget(self)
         self._canvas_wrap.setGeometry(0, 0, size, size)
