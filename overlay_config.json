@@ -1,0 +1,10 @@
+{
+  "settings": {
+    "mode": "snapshot",
+    "straight_thr": 1.0,
+    "straight_secs": 1.5,
+    "bg_opacity": 80,
+    "locked": false,
+    "practice_only": true
+  }
+}

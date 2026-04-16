@@ -1,0 +1,24 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# PyInstaller build artifacts
+build/
+dist/
+
+# User config — stores window positions and personal settings.
+# Include overlay_config.json in the repo if you want to ship defaults,
+# or uncomment the line below to let each user have their own.
+# overlay_config.json
+
+# IBT telemetry files (can be very large)
+*.ibt
+
+# IDE / editor folders
+.vscode/
+.idea/
+*.swp
+
+# Claude Code internal files
+.claude/

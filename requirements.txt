@@ -1,0 +1,7 @@
+# IBT Overlay — Python dependencies
+# Install with:  pip install -r requirements.txt
+
+pyirsdk      # iRacing shared-memory API
+PyQt5        # GUI framework
+pyqtgraph    # GPU-accelerated plotting (built on PyQt5)
+numpy        # array math for telemetry data
